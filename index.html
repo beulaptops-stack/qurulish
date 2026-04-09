@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildPro Materials</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Bebas Neue', 'sans-serif'],
+        body: ['DM Sans', 'sans-serif']
+      },
+      colors: {
+        brand: { bg: '#1a1a2e', surface: '#16213e', accent: '#e94560', text: '#eaeaea', muted: '#a0a0b0' }
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; font-family: 'DM Sans', sans-serif; }
+.hero-bg {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative; overflow: hidden;
+}
+.hero-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(233,69,96,0.03) 40px, rgba(233,69,96,0.03) 80px);
+}
+.hero-bg::after {
+  content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%); border-radius: 50%;
+}
+.cat-card { transition: transform 0.3s, box-shadow 0.3s; }
+.cat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.btn-accent { background: #e94560; transition: all 0.2s; }
+.btn-accent:hover { background: #d63050; transform: scale(1.03); }
+.fade-in { animation: fadeIn 0.6s ease-out both; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.stagger-1 { animation-delay: 0.1s; } .stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; } .stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; } .stagger-6 { animation-delay: 0.6s; }
+.lang-btn.active { background: #e94560; color: white; }
+.mobile-menu { transform: translateX(100%); transition: transform 0.3s; }
+.mobile-menu.open { transform: translateX(0); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-brand-bg text-brand-text overflow-auto">
+  <div id="app" class="w-full min-h-full"><!-- HEADER -->
+   <header class="sticky top-0 z-50 bg-brand-bg/95 backdrop-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between"><a href="#" class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-brand-accent rounded-lg flex items-center justify-center">
+       <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+       </svg>
+      </div><span id="logo-text" class="font-display text-2xl tracking-wide text-white">BUILDPRO</span> </a>
+     <div class="hidden md:flex items-center gap-4">
+      <div class="flex gap-1" id="lang-btns-desktop"><button onclick="setLang('uz')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">UZ</button> <button onclick="setLang('kg')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">KG</button> <button onclick="setLang('ru')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">RU</button> <button onclick="setLang('en')" class="lang-btn active px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">EN</button>
+      </div>
+      <div class="flex gap-2"><a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-[#229ED9]/20 rounded-full flex items-center justify-center hover:bg-[#229ED9]/40 transition"><i data-lucide="send" style="width:14px;height:14px;color:#229ED9"></i></a> <a href="https://wa.me/998XXXXXXXXX" target="_blank" rel="noopener noreferrer" class="w-8 h-8 bg-[#25D366]/20 rounded-full flex items-center justify-center hover:bg-[#25D366]/40 transition"><i data-lucide="message-circle" style="width:14px;height:14px;color:#25D366"></i></a> <a href="tel:+998XXXXXXXXX" class="w-8 h-8 bg-brand-accent/20 rounded-full flex items-center justify-center hover:bg-brand-accent/40 transition"><i data-lucide="phone" style="width:14px;height:14px;color:#e94560"></i></a>
+      </div>
+     </div><button id="hamburger" class="md:hidden w-10 h-10 flex items-center justify-center text-white" onclick="toggleMenu()"> <i data-lucide="menu" style="width:24px;height:24px"></i> </button>
+    </div>
+   </header><!-- MOBILE MENU -->
+   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-brand-bg/98 flex flex-col p-6 pt-16"><button onclick="toggleMenu()" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    <div class="flex gap-2 mb-8"><button onclick="setLang('uz');toggleMenu()" class="lang-btn px-3 py-2 text-sm rounded font-semibold bg-white/10 text-brand-muted">UZ</button> <button onclick="setLang('kg');toggleMenu()" class="lang-btn px-3 py-2 text-sm rounded font-semibold bg-white/10 text-brand-muted">KG</button> <button onclick="setLang('ru');toggleMenu()" class="lang-btn px-3 py-2 text-sm rounded font-semibold bg-white/10 text-brand-muted">RU</button> <button onclick="setLang('en');toggleMenu()" class="lang-btn active px-3 py-2 text-sm rounded font-semibold bg-white/10 text-brand-muted">EN</button>
+    </div>
+    <nav class="flex flex-col gap-4 text-lg"><a href="#products" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_products">Products</a> <a href="#offers" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_offers">Offers</a> <a href="#testimonials" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_reviews">Reviews</a> <a href="#calculator" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_calculator">Calculator</a> <a href="#faq" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_faq">FAQ</a> <a href="#order" onclick="toggleMenu()" class="text-white hover:text-brand-accent transition" data-i18n="nav_order">Order</a>
+    </nav>
+    <div class="flex gap-3 mt-8"><a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-[#229ED9]/20 rounded-full flex items-center justify-center"><i data-lucide="send" style="width:20px;height:20px;color:#229ED9"></i></a> <a href="https://wa.me/998XXXXXXXXX" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-[#25D366]/20 rounded-full flex items-center justify-center"><i data-lucide="message-circle" style="width:20px;height:20px;color:#25D366"></i></a> <a href="tel:+998XXXXXXXXX" class="w-12 h-12 bg-brand-accent/20 rounded-full flex items-center justify-center"><i data-lucide="phone" style="width:20px;height:20px;color:#e94560"></i></a>
+    </div>
+   </div><!-- HERO -->
+   <section class="hero-bg relative py-20 md:py-32 px-4">
+    <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-10">
+     <div class="flex-1 text-center md:text-left">
+      <p class="text-brand-accent font-semibold tracking-widest uppercase text-sm mb-3 fade-in" data-i18n="hero_tag">Premium Building Supplies</p>
+      <h1 id="hero-title" class="font-display text-5xl md:text-7xl lg:text-8xl text-white leading-none mb-6 fade-in stagger-1" data-i18n="hero_title">Quality Construction<br>
+       Materials</h1>
+      <p class="text-brand-muted text-lg md:text-xl max-w-lg mx-auto md:mx-0 mb-8 fade-in stagger-2" data-i18n="hero_desc">Everything you need for your project — from foundation to finishing. Trusted by 500+ builders.</p><a href="#order" class="btn-accent inline-block px-8 py-4 rounded-xl text-white font-semibold text-lg fade-in stagger-3" data-i18n="hero_cta">Place Order →</a>
+     </div>
+     <div class="flex-1 flex justify-center fade-in stagger-4">
+      <div class="w-64 h-64 md:w-80 md:h-80 relative">
+       <div class="absolute inset-0 bg-brand-accent/20 rounded-3xl rotate-6"></div>
+       <div class="absolute inset-0 bg-brand-surface rounded-3xl flex items-center justify-center border border-white/10">
+        <svg width="120" height="120" viewbox="0 0 120 120" fill="none"><rect x="15" y="50" width="90" height="55" rx="4" fill="#e94560" opacity="0.3" /> <rect x="20" y="55" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="45" y="55" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="70" y="55" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="20" y="72" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="45" y="72" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="70" y="72" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="20" y="89" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="45" y="89" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <rect x="70" y="89" width="20" height="12" rx="2" fill="#e94560" opacity="0.5" /> <path d="M30 50V30L60 15L90 30V50" stroke="#e94560" stroke-width="3" fill="none" /> <circle cx="60" cy="35" r="6" fill="#e94560" opacity="0.6" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PRODUCTS -->
+   <section id="products" class="py-20 px-4 bg-brand-bg">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center text-white mb-3 fade-in" data-i18n="products_title">Our Products</h2>
+     <p class="text-brand-muted text-center mb-12 fade-in stagger-1" data-i18n="products_desc">Top-quality materials for every stage of construction</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="products-grid">
+     </div>
+    </div>
+   </section><!-- OFFERS -->
+   <section id="offers" class="py-20 px-4 bg-gradient-to-br from-brand-accent/10 to-brand-bg">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="bg-brand-surface border border-brand-accent/30 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-40 h-40 bg-brand-accent/10 rounded-full -translate-y-1/2 translate-x-1/2"></div><span class="inline-block bg-brand-accent text-white px-4 py-1 rounded-full text-sm font-bold mb-4" data-i18n="offer_badge">🔥 LIMITED OFFER</span>
+      <h2 class="font-display text-4xl md:text-6xl text-white mb-4" data-i18n="offer_title">Order Now — <span id="discount-display">10%</span> OFF</h2>
+      <p class="text-brand-muted text-lg mb-8" data-i18n="offer_desc">Get a discount on all cement and brick orders placed this month. Free delivery on orders over 5,000,000 UZS.</p><a href="#order" class="btn-accent inline-block px-8 py-4 rounded-xl text-white font-semibold text-lg" data-i18n="offer_cta">Claim Discount →</a>
+     </div>
+    </div>
+   </section><!-- TESTIMONIALS -->
+   <section id="testimonials" class="py-20 px-4 bg-brand-bg">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center text-white mb-12" data-i18n="reviews_title">What Our Clients Say</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="testimonials-grid"></div>
+     <div class="mt-16">
+      <p class="text-brand-muted text-center text-sm mb-6" data-i18n="partners_title">Trusted by leading brands</p>
+      <div class="flex flex-wrap justify-center gap-8 opacity-40"><span class="font-display text-2xl text-white">KNAUF</span> <span class="font-display text-2xl text-white">WEBER</span> <span class="font-display text-2xl text-white">CAPAROL</span> <span class="font-display text-2xl text-white">HILTI</span> <span class="font-display text-2xl text-white">BOSCH</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- CALCULATOR -->
+   <section id="calculator" class="py-20 px-4 bg-brand-surface">
+    <div class="max-w-2xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center text-white mb-3" data-i18n="calc_title">Material Calculator</h2>
+     <p class="text-brand-muted text-center mb-10" data-i18n="calc_desc">Estimate how much material you need</p>
+     <div class="bg-brand-bg rounded-2xl p-6 md:p-8 border border-white/5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+       <div><label class="text-sm text-brand-muted mb-1 block" data-i18n="calc_length">Length (m)</label> <input id="calc-length" type="number" value="10" min="0" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent">
+       </div>
+       <div><label class="text-sm text-brand-muted mb-1 block" data-i18n="calc_width">Width (m)</label> <input id="calc-width" type="number" value="10" min="0" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent">
+       </div>
+       <div><label class="text-sm text-brand-muted mb-1 block" data-i18n="calc_height">Height (m)</label> <input id="calc-height" type="number" value="3" min="0" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent">
+       </div>
+       <div><label class="text-sm text-brand-muted mb-1 block" data-i18n="calc_material">Material</label> <select id="calc-material" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent"> <option value="bricks">Bricks</option> <option value="cement">Cement (bags)</option> <option value="paint">Paint (liters)</option> </select>
+       </div>
+      </div><button onclick="calculate()" class="btn-accent w-full py-3 rounded-xl text-white font-semibold mb-4" data-i18n="calc_btn">Calculate</button>
+      <div id="calc-result" class="text-center text-xl text-white font-semibold hidden"></div>
+     </div>
+    </div>
+   </section><!-- FAQ -->
+   <section id="faq" class="py-20 px-4 bg-brand-bg">
+    <div class="max-w-3xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center text-white mb-10" data-i18n="faq_title">FAQ</h2>
+     <div id="faq-container" class="space-y-3"></div>
+    </div>
+   </section><!-- ORDER FORM -->
+   <section id="order" class="py-20 px-4 bg-gradient-to-br from-brand-surface to-brand-bg">
+    <div class="max-w-2xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center text-white mb-3" data-i18n="order_title">Place Your Order</h2>
+     <p class="text-brand-muted text-center mb-10" data-i18n="order_desc">Fill in the form and we'll contact you shortly</p>
+     <form id="order-form" class="bg-brand-bg rounded-2xl p-6 md:p-8 border border-white/5 space-y-4" onsubmit="event.preventDefault()">
+      <div><label for="ord-name" class="text-sm text-brand-muted mb-1 block" data-i18n="form_name">Your Name</label> <input id="ord-name" type="text" required class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent" placeholder="John">
+      </div>
+      <div><label for="ord-phone" class="text-sm text-brand-muted mb-1 block" data-i18n="form_phone">Phone Number</label> <input id="ord-phone" type="tel" required class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent" placeholder="+998 XX XXX XX XX">
+      </div>
+      <div><label for="ord-product" class="text-sm text-brand-muted mb-1 block" data-i18n="form_product">Product</label> <input id="ord-product" type="text" required class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent" placeholder="Cement">
+      </div>
+      <div><label for="ord-qty" class="text-sm text-brand-muted mb-1 block" data-i18n="form_qty">Quantity</label> <input id="ord-qty" type="number" min="1" value="1" required class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2"><button type="button" onclick="sendOrder('telegram')" class="flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1a8ac4] text-white py-3 rounded-xl font-semibold transition"> <i data-lucide="send" style="width:16px;height:16px"></i> Telegram </button> <button type="button" onclick="sendOrder('whatsapp')" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb855] text-white py-3 rounded-xl font-semibold transition"> <i data-lucide="message-circle" style="width:16px;height:16px"></i> WhatsApp </button> <button type="button" onclick="sendOrder('phone')" class="flex items-center justify-center gap-2 bg-brand-accent hover:bg-[#d63050] text-white py-3 rounded-xl font-semibold transition"> <i data-lucide="phone" style="width:16px;height:16px"></i> <span data-i18n="form_call">Call</span> </button>
+      </div>
+      <div id="order-msg" class="text-center text-sm hidden"></div>
+     </form>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="bg-brand-surface border-t border-white/5 py-12 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-8 h-8 bg-brand-accent rounded-lg flex items-center justify-center">
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+         <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+        </svg>
+       </div><span id="footer-logo" class="font-display text-xl text-white">BUILDPRO</span>
+      </div>
+      <p class="text-brand-muted text-sm" data-i18n="footer_about">Your trusted partner for quality construction materials since 2010. Serving builders across Central Asia.</p>
+     </div>
+     <div>
+      <h4 class="font-semibold text-white mb-4" data-i18n="footer_contact_title">Contact</h4>
+      <p class="text-brand-muted text-sm mb-2" id="footer-phone">📞 +998 XX XXX XX XX</p>
+      <p class="text-brand-muted text-sm mb-2">📧 info@buildpro.uz</p>
+      <p class="text-brand-muted text-sm" data-i18n="footer_address">📍 Tashkent, Uzbekistan</p>
+     </div>
+     <div>
+      <h4 class="font-semibold text-white mb-4" data-i18n="footer_follow">Follow Us</h4>
+      <div class="flex gap-3 mb-6"><a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="send" style="width:16px;height:16px;color:#229ED9"></i></a> <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="instagram" style="width:16px;height:16px;color:#E1306C"></i></a> <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="facebook" style="width:16px;height:16px;color:#4267B2"></i></a>
+      </div>
+      <div class="flex gap-1"><button onclick="setLang('uz')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">UZ</button> <button onclick="setLang('kg')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">KG</button> <button onclick="setLang('ru')" class="lang-btn px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">RU</button> <button onclick="setLang('en')" class="lang-btn active px-2 py-1 text-xs rounded font-semibold bg-white/10 text-brand-muted hover:bg-white/20">EN</button>
+      </div>
+     </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-brand-muted text-xs">
+     © 2024 BuildPro Materials. All rights reserved.
+    </div>
+   </footer>
+  </div>
+  <script>
+// ==================== i18n ====================
+const T = {
+  en: {
+    hero_tag: "Premium Building Supplies", hero_title: "Quality Construction<br>Materials",
+    hero_desc: "Everything you need for your project — from foundation to finishing. Trusted by 500+ builders.",
+    hero_cta: "Place Order →", products_title: "Our Products", products_desc: "Top-quality materials for every stage of construction",
+    offer_badge: "🔥 LIMITED OFFER", offer_title_pre: "Order Now — ", offer_title_post: " OFF",
+    offer_desc: "Get a discount on all cement and brick orders placed this month. Free delivery on orders over 5,000,000 UZS.",
+    offer_cta: "Claim Discount →", reviews_title: "What Our Clients Say", partners_title: "Trusted by leading brands",
+    calc_title: "Material Calculator", calc_desc: "Estimate how much material you need",
+    calc_length: "Length (m)", calc_width: "Width (m)", calc_height: "Height (m)", calc_material: "Material",
+    calc_btn: "Calculate", faq_title: "FAQ", order_title: "Place Your Order",
+    order_desc: "Fill in the form and we'll contact you shortly", form_name: "Your Name", form_phone: "Phone Number",
+    form_product: "Product", form_qty: "Quantity", form_call: "Call",
+    footer_about: "Your trusted partner for quality construction materials since 2010. Serving builders across Central Asia.",
+    footer_contact_title: "Contact", footer_address: "📍 Tashkent, Uzbekistan", footer_follow: "Follow Us",
+    nav_products: "Products", nav_offers: "Offers", nav_reviews: "Reviews", nav_calculator: "Calculator", nav_faq: "FAQ", nav_order: "Order",
+    cats: [
+      { name: "Cement", desc: "Portland cement, M400-M500", price: "52,000 UZS/bag", emoji: "🏗️" },
+      { name: "Bricks", desc: "Red & white construction bricks", price: "1,200 UZS/pc", emoji: "🧱" },
+      { name: "Paint", desc: "Interior & exterior paints", price: "85,000 UZS/bucket", emoji: "🎨" },
+      { name: "Wood", desc: "Timber, plywood, boards", price: "120,000 UZS/m³", emoji: "🪵" },
+      { name: "Metal", desc: "Rebar, pipes, profiles", price: "18,000 UZS/kg", emoji: "⚙️" },
+      { name: "Tools", desc: "Professional construction tools", price: "From 25,000 UZS", emoji: "🔧" }
+    ],
+    reviews: [
+      { name: "Alisher K.", text: "Excellent quality cement. Our building project finished on time thanks to BuildPro." },
+      { name: "Maria S.", text: "Great prices and fast delivery. We've been ordering here for 3 years." },
+      { name: "Dmitry V.", text: "Professional team, always helpful. Highly recommend for large orders." }
+    ],
+    faqs: [
+      { q: "Do you offer delivery?", a: "Yes! Free delivery on orders over 5,000,000 UZS within Tashkent." },
+      { q: "What payment methods do you accept?", a: "Cash, bank transfer, Payme, and Click." },
+      { q: "Can I return materials?", a: "Yes, unused materials can be returned within 14 days with receipt." },
+      { q: "Do you offer bulk discounts?", a: "Absolutely! Contact us for wholesale pricing on large orders." }
+    ],
+    buy_now: "Buy Now", calc_result: "You need approximately",
+    order_success: "✅ Order sent! We'll contact you soon.", bricks_unit: "bricks", bags_unit: "bags", liters_unit: "liters"
+  },
+  ru: {
+    hero_tag: "Премиум стройматериалы", hero_title: "Качественные<br>стройматериалы",
+    hero_desc: "Всё необходимое для вашего проекта — от фундамента до отделки. Нам доверяют 500+ строителей.",
+    hero_cta: "Оформить заказ →", products_title: "Наша продукция", products_desc: "Качественные материалы для каждого этапа строительства",
+    offer_badge: "🔥 СПЕЦПРЕДЛОЖЕНИЕ", offer_title_pre: "Закажите сейчас — скидка ", offer_title_post: "",
+    offer_desc: "Скидка на весь цемент и кирпич при заказе в этом месяце. Бесплатная доставка от 5 000 000 сум.",
+    offer_cta: "Получить скидку →", reviews_title: "Отзывы клиентов", partners_title: "Нам доверяют ведущие бренды",
+    calc_title: "Калькулятор материалов", calc_desc: "Рассчитайте количество материала",
+    calc_length: "Длина (м)", calc_width: "Ширина (м)", calc_height: "Высота (м)", calc_material: "Материал",
+    calc_btn: "Рассчитать", faq_title: "Частые вопросы", order_title: "Оформить заказ",
+    order_desc: "Заполните форму, и мы свяжемся с вами", form_name: "Ваше имя", form_phone: "Номер телефона",
+    form_product: "Товар", form_qty: "Количество", form_call: "Звонок",
+    footer_about: "Ваш надёжный партнёр по стройматериалам с 2010 года. Работаем по всей Центральной Азии.",
+    footer_contact_title: "Контакты", footer_address: "📍 Ташкент, Узбекистан", footer_follow: "Мы в соцсетях",
+    nav_products: "Продукция", nav_offers: "Акции", nav_reviews: "Отзывы", nav_calculator: "Калькулятор", nav_faq: "Вопросы", nav_order: "Заказ",
+    cats: [
+      { name: "Цемент", desc: "Портланд цемент, М400-М500", price: "52 000 сум/мешок", emoji: "🏗️" },
+      { name: "Кирпич", desc: "Красный и белый кирпич", price: "1 200 сум/шт", emoji: "🧱" },
+      { name: "Краска", desc: "Для внутренних и наружных работ", price: "85 000 сум/ведро", emoji: "🎨" },
+      { name: "Дерево", desc: "Брус, фанера, доски", price: "120 000 сум/м³", emoji: "🪵" },
+      { name: "Металл", desc: "Арматура, трубы, профили", price: "18 000 сум/кг", emoji: "⚙️" },
+      { name: "Инструменты", desc: "Профессиональные инструменты", price: "От 25 000 сум", emoji: "🔧" }
+    ],
+    reviews: [
+      { name: "Алишер К.", text: "Отличное качество цемента. Проект завершили вовремя благодаря BuildPro." },
+      { name: "Мария С.", text: "Хорошие цены и быстрая доставка. Заказываем уже 3 года." },
+      { name: "Дмитрий В.", text: "Профессиональная команда, всегда помогут. Рекомендую для крупных заказов." }
+    ],
+    faqs: [
+      { q: "Есть ли доставка?", a: "Да! Бесплатная доставка по Ташкенту от 5 000 000 сум." },
+      { q: "Какие способы оплаты?", a: "Наличные, перевод, Payme и Click." },
+      { q: "Можно ли вернуть материал?", a: "Да, в течение 14 дней с чеком." },
+      { q: "Есть оптовые скидки?", a: "Конечно! Свяжитесь с нами для оптовых цен." }
+    ],
+    buy_now: "Купить", calc_result: "Вам потребуется примерно",
+    order_success: "✅ Заказ отправлен! Мы свяжемся с вами.", bricks_unit: "кирпичей", bags_unit: "мешков", liters_unit: "литров"
+  },
+  uz: {
+    hero_tag: "Premium qurilish materiallari", hero_title: "Sifatli qurilish<br>materiallari",
+    hero_desc: "Loyihangiz uchun zarur bo'lgan hamma narsa — poydevordan pardozgacha. 500+ quruvchilar ishonadi.",
+    hero_cta: "Buyurtma berish →", products_title: "Mahsulotlar", products_desc: "Qurilishning har bir bosqichi uchun sifatli materiallar",
+    offer_badge: "🔥 MAXSUS TAKLIF", offer_title_pre: "Hozir buyurtma bering — ", offer_title_post: " chegirma",
+    offer_desc: "Shu oyda barcha sement va g'isht buyurtmalariga chegirma. 5 000 000 so'mdan ortiq buyurtmalarga bepul yetkazib berish.",
+    offer_cta: "Chegirmani olish →", reviews_title: "Mijozlar fikri", partners_title: "Yetakchi brendlar ishonadi",
+    calc_title: "Material kalkulyatori", calc_desc: "Qancha material kerakligini hisoblang",
+    calc_length: "Uzunlik (m)", calc_width: "Kenglik (m)", calc_height: "Balandlik (m)", calc_material: "Material",
+    calc_btn: "Hisoblash", faq_title: "Ko'p so'raladigan savollar", order_title: "Buyurtma berish",
+    order_desc: "Formani to'ldiring, biz siz bilan bog'lanamiz", form_name: "Ismingiz", form_phone: "Telefon raqami",
+    form_product: "Mahsulot", form_qty: "Miqdori", form_call: "Qo'ng'iroq",
+    footer_about: "2010 yildan beri sifatli qurilish materiallari bo'yicha ishonchli hamkoringiz. Markaziy Osiyo bo'ylab xizmat ko'rsatamiz.",
+    footer_contact_title: "Aloqa", footer_address: "📍 Toshkent, O'zbekiston", footer_follow: "Bizni kuzating",
+    nav_products: "Mahsulotlar", nav_offers: "Aksiyalar", nav_reviews: "Fikrlar", nav_calculator: "Kalkulyator", nav_faq: "Savollar", nav_order: "Buyurtma",
+    cats: [
+      { name: "Sement", desc: "Portland sement, M400-M500", price: "52 000 so'm/qop", emoji: "🏗️" },
+      { name: "G'isht", desc: "Qizil va oq qurilish g'ishtlari", price: "1 200 so'm/dona", emoji: "🧱" },
+      { name: "Bo'yoq", desc: "Ichki va tashqi bo'yoqlar", price: "85 000 so'm/chelak", emoji: "🎨" },
+      { name: "Yog'och", desc: "Brus, fanera, taxtalar", price: "120 000 so'm/m³", emoji: "🪵" },
+      { name: "Metall", desc: "Armatura, truba, profil", price: "18 000 so'm/kg", emoji: "⚙️" },
+      { name: "Asboblar", desc: "Professional qurilish asboblari", price: "25 000 so'mdan", emoji: "🔧" }
+    ],
+    reviews: [
+      { name: "Alisher K.", text: "Sement sifati a'lo. BuildPro tufayli loyiha o'z vaqtida tugadi." },
+      { name: "Mariya S.", text: "Narxlar yaxshi, yetkazib berish tez. 3 yildan beri buyurtma beramiz." },
+      { name: "Dmitriy V.", text: "Professional jamoa, doimo yordam berishadi. Katta buyurtmalar uchun tavsiya etaman." }
+    ],
+    faqs: [
+      { q: "Yetkazib berish bormi?", a: "Ha! Toshkent bo'yicha 5 000 000 so'mdan ortiq buyurtmalarga bepul yetkazib berish." },
+      { q: "Qanday to'lov usullari bor?", a: "Naqd, bank o'tkazmasi, Payme va Click." },
+      { q: "Materialni qaytarish mumkinmi?", a: "Ha, 14 kun ichida chek bilan qaytarish mumkin." },
+      { q: "Ulgurji chegirmalar bormi?", a: "Albatta! Ulgurji narxlar uchun biz bilan bog'laning." }
+    ],
+    buy_now: "Sotib olish", calc_result: "Sizga taxminan kerak bo'ladi",
+    order_success: "✅ Buyurtma yuborildi! Tez orada bog'lanamiz.", bricks_unit: "g'isht", bags_unit: "qop", liters_unit: "litr"
+  },
+  kg: {
+    hero_tag: "Премиум курулуш материалдары", hero_title: "Сапаттуу курулуш<br>материалдары",
+    hero_desc: "Долбооруңуз үчүн керектүү нерселердин баары — пайдубалдан бүтүрүүгө чейин. 500+ куруучулар ишенет.",
+    hero_cta: "Буйрутма берүү →", products_title: "Продукциялар", products_desc: "Курулуштун ар бир этабы үчүн сапаттуу материалдар",
+    offer_badge: "🔥 АТАЙЫН СУНУШ", offer_title_pre: "Азыр буйрутма бериңиз — ", offer_title_post: " арзандатуу",
+    offer_desc: "Бул айда бардык цемент жана кирпич буйрутмаларына арзандатуу. 5 000 000 сумдан ашкан буйрутмаларга бекер жеткирүү.",
+    offer_cta: "Арзандатуу алуу →", reviews_title: "Кардарлардын пикири", partners_title: "Алдыңкы бренддер ишенет",
+    calc_title: "Материал калькулятору", calc_desc: "Канча материал керек экенин эсептеңиз",
+    calc_length: "Узундугу (м)", calc_width: "Туурасы (м)", calc_height: "Бийиктиги (м)", calc_material: "Материал",
+    calc_btn: "Эсептөө", faq_title: "Көп берилүүчү суроолор", order_title: "Буйрутма берүү",
+    order_desc: "Форманы толтуруңуз, биз сиз менен байланышабыз", form_name: "Атыңыз", form_phone: "Телефон номери",
+    form_product: "Продукция", form_qty: "Саны", form_call: "Чалуу",
+    footer_about: "2010-жылдан бери сапаттуу курулуш материалдары боюнча ишенимдүү өнөктөшүңүз.",
+    footer_contact_title: "Байланыш", footer_address: "📍 Ташкент, Өзбекстан", footer_follow: "Бизди ээрчиңиз",
+    nav_products: "Продукция", nav_offers: "Акциялар", nav_reviews: "Пикирлер", nav_calculator: "Калькулятор", nav_faq: "Суроолор", nav_order: "Буйрутма",
+    cats: [
+      { name: "Цемент", desc: "Портланд цемент, М400-М500", price: "52 000 сум/кап", emoji: "🏗️" },
+      { name: "Кирпич", desc: "Кызыл жана ак кирпич", price: "1 200 сум/даана", emoji: "🧱" },
+      { name: "Боёк", desc: "Ички жана сырткы боёктор", price: "85 000 сум/челек", emoji: "🎨" },
+      { name: "Жыгач", desc: "Брус, фанера, тактай", price: "120 000 сум/м³", emoji: "🪵" },
+      { name: "Металл", desc: "Арматура, түтүк, профиль", price: "18 000 сум/кг", emoji: "⚙️" },
+      { name: "Аспаптар", desc: "Профессионал курулуш аспаптары", price: "25 000 сумдан", emoji: "🔧" }
+    ],
+    reviews: [
+      { name: "Алишер К.", text: "Цемент сапаты эң жакшы. BuildPro аркылуу долбоор өз убагында бүттү." },
+      { name: "Мария С.", text: "Баалар жакшы, жеткирүү тез. 3 жылдан бери буйрутма беребиз." },
+      { name: "Дмитрий В.", text: "Профессионал команда, дайыма жардам берет. Чоң буйрутмалар үчүн сунуштайм." }
+    ],
+    faqs: [
+      { q: "Жеткирүү барбы?", a: "Ооба! 5 000 000 сумдан ашкан буйрутмаларга Ташкент боюнча бекер жеткирүү." },
+      { q: "Кандай төлөм ыкмалары бар?", a: "Накталай, банк которуусу, Payme жана Click." },
+      { q: "Материалды кайтарса болобу?", a: "Ооба, 14 күн ичинде чек менен кайтарса болот." },
+      { q: "Дүңүнөн арзандатуу барбы?", a: "Албетте! Дүңүнөн баалар үчүн биз менен байланышыңыз." }
+    ],
+    buy_now: "Сатып алуу", calc_result: "Сизге болжол менен керек болот",
+    order_success: "✅ Буйрутма жөнөтүлдү! Жакында байланышабыз.", bricks_unit: "кирпич", bags_unit: "кап", liters_unit: "литр"
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim() === lang.toUpperCase());
+  });
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[lang][key]) {
+      if (key === 'hero_title') el.innerHTML = T[lang][key];
+      else el.textContent = T[lang][key];
+    }
+  });
+  renderProducts();
+  renderTestimonials();
+  renderFAQ();
+  updateOfferTitle();
+}
+
+function updateOfferTitle() {
+  const t = T[currentLang];
+  const disc = (window.elementSdk && window.elementSdk.config.discount_text) || '10%';
+  const el = document.querySelector('[data-i18n="offer_title"]');
+  if (el) el.innerHTML = t.offer_title_pre + '<span id="discount-display">' + disc + '</span>' + t.offer_title_post;
+}
+
+// ==================== RENDER DYNAMIC SECTIONS ====================
+function renderProducts() {
+  const t = T[currentLang];
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = t.cats.map((c, i) => `
+    <div class="cat-card bg-brand-surface rounded-2xl p-6 border border-white/5 fade-in stagger-${i+1}">
+      <div class="text-5xl mb-4">${c.emoji}</div>
+      <h3 class="font-display text-2xl text-white mb-1">${c.name}</h3>
+      <p class="text-brand-muted text-sm mb-3">${c.desc}</p>
+      <p class="text-brand-accent font-bold text-lg mb-4">${c.price}</p>
+      <a href="#order" class="btn-accent inline-block px-5 py-2 rounded-lg text-white text-sm font-semibold">${t.buy_now}</a>
+    </div>
+  `).join('');
+}
+
+function renderTestimonials() {
+  const t = T[currentLang];
+  const grid = document.getElementById('testimonials-grid');
+  const avatars = ['👷', '👩‍💼', '🧑‍🔧'];
+  grid.innerHTML = t.reviews.map((r, i) => `
+    <div class="bg-brand-surface rounded-2xl p-6 border border-white/5">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-brand-accent/20 rounded-full flex items-center justify-center text-2xl">${avatars[i]}</div>
+        <div><p class="text-white font-semibold">${r.name}</p><div class="text-yellow-400 text-sm">★★★★★</div></div>
+      </div>
+      <p class="text-brand-muted text-sm italic">"${r.text}"</p>
+    </div>
+  `).join('');
+}
+
+function renderFAQ() {
+  const t = T[currentLang];
+  const container = document.getElementById('faq-container');
+  container.innerHTML = t.faqs.map((f, i) => `
+    <div class="bg-brand-surface rounded-xl border border-white/5 overflow-hidden">
+      <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left text-white font-medium hover:bg-white/5 transition">
+        <span>${f.q}</span>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;transition:transform 0.3s"></i>
+      </button>
+      <div class="faq-answer hidden px-5 pb-4 text-brand-muted text-sm">${f.a}</div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const icon = btn.querySelector('[data-lucide]');
+  answer.classList.toggle('hidden');
+  icon.style.transform = answer.classList.contains('hidden') ? '' : 'rotate(180deg)';
+}
+
+// ==================== CALCULATOR ====================
+function calculate() {
+  const l = parseFloat(document.getElementById('calc-length').value) || 0;
+  const w = parseFloat(document.getElementById('calc-width').value) || 0;
+  const h = parseFloat(document.getElementById('calc-height').value) || 0;
+  const mat = document.getElementById('calc-material').value;
+  const t = T[currentLang];
+  const area = 2 * h * (l + w);
+  let result = '';
+  if (mat === 'bricks') result = `${t.calc_result} <strong>${Math.ceil(area * 50)}</strong> ${t.bricks_unit}`;
+  else if (mat === 'cement') result = `${t.calc_result} <strong>${Math.ceil(area * 0.5)}</strong> ${t.bags_unit}`;
+  else result = `${t.calc_result} <strong>${Math.ceil(area * 0.3)}</strong> ${t.liters_unit}`;
+  const el = document.getElementById('calc-result');
+  el.innerHTML = result; el.classList.remove('hidden');
+}
+
+// ==================== ORDER ====================
+function sendOrder(method) {
+  const name = document.getElementById('ord-name').value;
+  const phone = document.getElementById('ord-phone').value;
+  const product = document.getElementById('ord-product').value;
+  const qty = document.getElementById('ord-qty').value;
+  if (!name || !phone || !product) return;
+  const phoneNum = (window.elementSdk && window.elementSdk.config.phone_number) || '+998 XX XXX XX XX';
+  const msg = encodeURIComponent(`Order:\nName: ${name}\nPhone: ${phone}\nProduct: ${product}\nQty: ${qty}`);
+  if (method === 'telegram') window.open(`https://t.me/share/url?url=&text=${msg}`, '_blank');
+  else if (method === 'whatsapp') window.open(`https://wa.me/?text=${msg}`, '_blank');
+  else window.open(`tel:${phoneNum.replace(/\s/g, '')}`, '_blank');
+  const msgEl = document.getElementById('order-msg');
+  msgEl.textContent = T[currentLang].order_success;
+  msgEl.classList.remove('hidden');
+  msgEl.className = 'text-center text-sm text-green-400 mt-2';
+  setTimeout(() => msgEl.classList.add('hidden'), 4000);
+}
+
+// ==================== MOBILE MENU ====================
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ==================== ELEMENT SDK ====================
+const defaultConfig = {
+  company_name: 'BUILDPRO',
+  phone_number: '+998 XX XXX XX XX',
+  discount_text: '10%',
+  background_color: '#1a1a2e',
+  surface_color: '#16213e',
+  text_color: '#eaeaea',
+  accent_color: '#e94560',
+  muted_color: '#a0a0b0',
+  font_family: 'DM Sans',
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+  document.getElementById('logo-text').textContent = c.company_name;
+  document.getElementById('footer-logo').textContent = c.company_name;
+  document.getElementById('footer-phone').textContent = '📞 ' + c.phone_number;
+  updateOfferTitle();
+
+  // Colors
+  document.documentElement.style.setProperty('--bg', c.background_color);
+  document.body.style.backgroundColor = c.background_color;
+  document.querySelectorAll('.bg-brand-bg').forEach(el => el.style.backgroundColor = c.background_color);
+  document.querySelectorAll('.bg-brand-surface').forEach(el => el.style.backgroundColor = c.surface_color);
+  document.querySelectorAll('.text-brand-text, .text-white').forEach(el => { if (!el.closest('.btn-accent') && !el.closest('[class*="bg-["]')) el.style.color = c.text_color; });
+  document.querySelectorAll('.btn-accent').forEach(el => el.style.backgroundColor = c.accent_color);
+  document.querySelectorAll('.text-brand-accent').forEach(el => el.style.color = c.accent_color);
+
+  // Font
+  const font = c.font_family + ', DM Sans, sans-serif';
+  document.body.style.fontFamily = font;
+  const size = c.font_size;
+  document.body.style.fontSize = size + 'px';
+  document.querySelectorAll('.font-display').forEach(el => el.style.fontSize = '');
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+      { get: () => config.muted_color || defaultConfig.muted_color, set: v => { config.muted_color = v; window.elementSdk.setConfig({ muted_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['company_name', config.company_name || defaultConfig.company_name],
+    ['phone_number', config.phone_number || defaultConfig.phone_number],
+    ['discount_text', config.discount_text || defaultConfig.discount_text]
+  ])
+});
+
+// Initial render
+renderProducts();
+renderTestimonials();
+renderFAQ();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e97b949471678d3',t:'MTc3NTcxODk2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
